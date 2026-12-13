@@ -1,0 +1,194 @@
+/* ============================================================
+   剪纸艺坊 · 交流互动页专属样式
+   布局：FlexBox（留言区 + 侧栏）、定位（sticky 侧栏）
+   ============================================================ */
+
+.forum-layout {
+  display: flex;
+  gap: 32px;
+  padding-top: 52px;
+  padding-bottom: 20px;
+  align-items: flex-start;
+}
+.forum-main { flex: 1; min-width: 0; }
+
+/* ---------- 留言表单 ---------- */
+.forum-compose {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 32px 34px 34px;
+  margin-bottom: 36px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+/* 右上角装饰水印（绝对定位） */
+.forum-compose::after {
+  content: "";
+  position: absolute;
+  right: -40px; top: -30px;
+  width: 180px; height: 180px;
+  background: url("../images/works/w12.webp") center/contain no-repeat;
+  opacity: .05;
+  pointer-events: none;
+}
+.forum-compose h2 {
+  font-size: 1.45rem;
+  color: var(--red-dark);
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+.compose-tip {
+  font-size: .86rem;
+  color: var(--muted);
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px dashed var(--line);
+}
+.form-actions { display: flex; gap: 12px; }
+
+/* ---------- 留言列表 ---------- */
+.forum-list-title {
+  font-size: 1.45rem;
+  color: var(--red-dark);
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.count-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 24px;
+  padding: 0 8px;
+  background: var(--red);
+  color: var(--gold-light);
+  border-radius: 3px;
+  font-size: .82rem;
+  font-family: var(--font-body);
+  letter-spacing: 0;
+}
+
+.message-list { display: grid; gap: 14px; }
+
+.message-card {
+  display: flex;
+  gap: 16px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color .25s, box-shadow .25s;
+}
+.message-card:hover { border-color: rgba(200, 164, 92, .5); box-shadow: var(--shadow-md); }
+/* 仅新插入的留言播放入场动画，避免整列重播 */
+.message-card.is-new { animation: fadeUp .45s cubic-bezier(.22, .61, .36, 1) both; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* 头像：取昵称首字，朱红渐变 */
+.message-avatar {
+  flex-shrink: 0;
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(150deg, var(--red), var(--red-deep));
+  color: var(--gold-light);
+  font-family: var(--font-title);
+  font-size: 1.24rem;
+  box-shadow: 0 6px 14px -8px rgba(94, 13, 17, .8);
+}
+
+.message-body { flex: 1; min-width: 0; }
+.message-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.message-nick { font-weight: 700; color: var(--red-dark); font-size: .96rem; letter-spacing: .04em; }
+.message-time { color: var(--muted); font-size: .76rem; font-variant-numeric: tabular-nums; }
+.message-text {
+  color: var(--ink-soft);
+  font-size: .92rem;
+  line-height: 1.9;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+/* ---------- 侧栏 ---------- */
+.forum-side {
+  width: 280px;
+  flex-shrink: 0;
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+}
+.forum-side .side-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+}
+.forum-side .side-card h3 {
+  font-size: 1.06rem;
+  color: var(--red-dark);
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+.forum-side .side-card h3::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -1px;
+  width: 40px; height: 2px;
+  background: var(--gold-dark);
+}
+.rule-list li {
+  font-size: .86rem;
+  line-height: 1.8;
+  color: var(--ink-soft);
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.rule-list li:last-child { border-bottom: none; }
+.forum-side .side-card p { font-size: .86rem; line-height: 1.9; color: var(--ink-soft); }
+.side-link {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: .84rem;
+  color: var(--red);
+  letter-spacing: .06em;
+  border-bottom: 1px solid rgba(178, 31, 38, .3);
+  padding-bottom: 2px;
+  transition: border-color .2s, color .2s;
+}
+.side-link:hover { color: var(--red-dark); border-color: var(--red); }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 1199px) {
+  .forum-side { width: 250px; }
+  .forum-compose { padding: 26px 24px 28px; }
+}
+
+@media (max-width: 767px) {
+  .forum-layout { flex-direction: column; gap: 24px; padding-top: 32px; }
+  .forum-side { width: 100%; position: static; }
+  .forum-compose { padding: 22px 18px 24px; }
+  .forum-compose h2 { font-size: 1.25rem; }
+  .message-card { padding: 16px; gap: 12px; }
+  .message-avatar { width: 40px; height: 40px; font-size: 1.05rem; }
+  .message-head { flex-direction: column; align-items: flex-start; gap: 2px; }
+}

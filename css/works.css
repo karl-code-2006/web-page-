@@ -1,0 +1,125 @@
+/* ============================================================
+   剪纸艺坊 · 作品展示页专属样式
+   布局：FlexBox（筛选面板 + 作品区）、定位（sticky 面板）、
+        Grid（作品网格）、媒体查询（三端响应式）
+   ============================================================ */
+
+.works-layout {
+  display: flex;
+  gap: 32px;
+  padding-top: 52px;
+  padding-bottom: 20px;
+  align-items: flex-start;
+}
+
+/* ---------- 筛选面板 ---------- */
+.filter-panel {
+  width: 258px;
+  flex-shrink: 0;
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px 22px;
+  box-shadow: var(--shadow-sm);
+}
+.filter-title {
+  font-size: 1.18rem;
+  color: var(--red-dark);
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+.filter-title::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -1px;
+  width: 48px; height: 2px;
+  background: var(--red);
+}
+.filter-panel form { display: grid; gap: 16px; }
+
+/* 搜索框（图标绝对定位在输入框内） */
+.search-box { position: relative; }
+.search-box svg {
+  position: absolute;
+  left: 12px; top: 50%;
+  transform: translateY(-50%);
+  width: 16px; height: 16px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.search-box .form-control { padding-left: 36px; }
+.search-box .form-control::-webkit-search-cancel-button { cursor: pointer; }
+
+.filter-tip {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+  font-size: .76rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* ---------- 作品区 ---------- */
+.works-main { flex: 1; min-width: 0; }
+
+.works-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .9rem;
+  letter-spacing: .04em;
+}
+.works-count b {
+  color: var(--red);
+  font-size: 1.15rem;
+  font-family: var(--font-title);
+  padding: 0 2px;
+}
+.link-btn {
+  font-size: .82rem;
+  color: var(--muted);
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(142, 122, 107, .5);
+  transition: color .2s, background .2s;
+}
+.link-btn:hover { color: var(--red); background: rgba(178, 31, 38, .07); }
+
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+
+/* 作品封面做成按钮，键盘也能聚焦查看 */
+button.work-card-cover { width: 100%; cursor: zoom-in; padding: 26px; }
+button.work-card-cover:focus-visible { outline-offset: -4px; }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 1199px) {
+  .works-grid { grid-template-columns: repeat(2, 1fr); }
+  .filter-panel { width: 236px; }
+}
+
+@media (max-width: 767px) {
+  .works-layout { flex-direction: column; gap: 24px; padding-top: 32px; }
+  .filter-panel { width: 100%; position: static; padding: 20px 18px; }
+  .filter-panel form { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .filter-panel form .form-group:first-child { grid-column: 1 / -1; }
+  .filter-panel form .btn { grid-column: 1 / -1; }
+  .filter-tip { display: none; }
+  .works-grid { grid-template-columns: 1fr; gap: 20px; }
+}

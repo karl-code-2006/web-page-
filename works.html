@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- 素材来源：剪纸图片取自开源项目「剪韵 JianYun」(MIT License)，仅用于课程学习演示 -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="剪纸艺坊作品展示：按题材与风格筛选、按关键词搜索，点开即看大图与图说，也可查看并管理自己发布的作品。">
+  <meta name="theme-color" content="#5E0D11">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <title>作品展示 - 剪纸艺坊｜扬州剪纸非遗文化平台</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/works.css">
+</head>
+<body>
+
+  <!-- 统一头部（sticky 定位） -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="images/logo.svg" alt="剪纸艺坊 logo">
+        <span class="brand-text">
+          <span class="brand-name">剪纸艺坊</span>
+          <span class="brand-sub">Yangzhou paper-cutting</span>
+        </span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false" aria-controls="mainNav">☰</button>
+      <nav class="main-nav" id="mainNav" aria-label="主导航">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link" href="culture.html">剪纸文化</a>
+        <a class="nav-link" href="works.html">作品展示</a>
+        <a class="nav-link" href="forum.html">交流互动</a>
+        <a class="nav-link" href="publish.html">发布作品</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 页面顶部横幅 -->
+    <section class="page-hero">
+      <img class="hero-mark" src="images/works/w02.webp" alt="" aria-hidden="true">
+      <img class="hero-mark left" src="images/works/w06.webp" alt="" aria-hidden="true">
+      <div class="hero-inner">
+        <h1>作品展示</h1>
+        <p class="hero-en">Gallery of paper-cuts</p>
+        <div class="crumbs"><a href="index.html">首页</a><span>/</span><span>作品展示</span></div>
+      </div>
+    </section>
+
+    <div class="container works-layout">
+      <!-- 筛选面板 -->
+      <aside class="filter-panel">
+        <h2 class="filter-title">筛选作品</h2>
+        <form id="filterForm">
+          <div class="form-group">
+            <label class="form-label" for="keyword">关键词</label>
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>
+              </svg>
+              <input type="search" id="keyword" class="form-control" placeholder="搜作品名、题材、风格…">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="themeFilter">题材</label>
+            <select id="themeFilter" class="form-control"></select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="styleFilter">风格</label>
+            <select id="styleFilter" class="form-control"></select>
+          </div>
+
+          <button type="button" id="resetFilter" class="btn btn-outline btn-block btn-sm">重置筛选</button>
+        </form>
+
+        <p class="filter-tip">提示：点击作品封面可以查看大图与图说。</p>
+      </aside>
+
+      <!-- 作品列表（由 JS 动态渲染） -->
+      <section class="works-main">
+        <div class="works-toolbar">
+          <span class="works-count">共 <b id="worksCount">0</b> 件作品</span>
+          <button type="button" id="resetData" class="link-btn" title="清空自己发布的作品，恢复内置作品">恢复默认数据</button>
+        </div>
+
+        <div class="works-grid" id="worksGrid"></div>
+
+        <div class="empty hidden" id="worksEmpty">
+          <span class="icon">✂</span>
+          没有符合条件的作品，试试换个题材或清空关键词。
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 统一页脚 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <h3>剪纸艺坊</h3>
+        <p>聚焦扬州剪纸的非遗文化传播与交流，让传统艺术在指尖代代传承。</p>
+      </div>
+      <div class="footer-col">
+        <h4>快速导航</h4>
+        <a href="index.html">首页</a>
+        <a href="culture.html">剪纸文化</a>
+        <a href="works.html">作品展示</a>
+        <a href="forum.html">交流互动</a>
+        <a href="publish.html">发布作品</a>
+      </div>
+      <div class="footer-col">
+        <h4>文化专栏</h4>
+        <a href="culture.html#definition">什么是扬州剪纸</a>
+        <a href="culture.html#history">历史脉络</a>
+        <a href="culture.html#process">工艺流程</a>
+        <a href="culture.html#schools">南北流派</a>
+        <a href="culture.html#artists">剪纸艺人</a>
+      </div>
+    </div>
+    <div class="footer-copy">© 2026 剪纸艺坊 · 扬州剪纸非遗文化平台 | Web期末大作业演示站点</div>
+  </footer>
+
+  <!-- 大图预览（原生 JS 灯箱） -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="作品大图预览" aria-hidden="true">
+    <div class="lightbox-panel">
+      <button type="button" class="lightbox-close" aria-label="关闭预览">✕</button>
+      <figure class="lightbox-figure">
+        <img class="lb-cover" src="images/works/w01.webp" alt="">
+      </figure>
+      <div class="lightbox-info">
+        <h3 class="lb-title">作品名称</h3>
+        <p class="work-author lb-author"></p>
+        <div class="work-tags lb-tags"></div>
+        <p class="work-desc lb-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-top" id="backTop" aria-label="返回顶部">↑</button>
+
+  <script src="js/main.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/works.js"></script>
+</body>
+</html>

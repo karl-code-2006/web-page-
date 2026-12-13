@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="交换剪纸创作心得与作品点评，与同好一起交流剪刻技法、题材寓意与非遗传承。">
+  <meta name="theme-color" content="#5E0D11">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <title>交流互动 - 剪纸艺坊｜扬州剪纸非遗文化平台</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/forum.css">
+</head>
+<body>
+
+  <!-- 统一头部（sticky 定位） -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="images/logo.svg" alt="剪纸艺坊 logo">
+        <span class="brand-text">
+          <span class="brand-name">剪纸艺坊</span>
+          <span class="brand-sub">Yangzhou paper-cutting</span>
+        </span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false" aria-controls="mainNav">☰</button>
+      <nav class="main-nav" id="mainNav" aria-label="主导航">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link" href="culture.html">剪纸文化</a>
+        <a class="nav-link" href="works.html">作品展示</a>
+        <a class="nav-link" href="forum.html">交流互动</a>
+        <a class="nav-link" href="publish.html">发布作品</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 页面顶部横幅 -->
+    <section class="page-hero">
+      <img class="hero-mark" src="images/works/w04.webp" alt="" aria-hidden="true">
+      <img class="hero-mark left" src="images/works/w12.webp" alt="" aria-hidden="true">
+      <div class="hero-inner">
+        <h1>交流互动</h1>
+        <p class="hero-en">Share &amp; discuss</p>
+        <div class="crumbs"><a href="index.html">首页</a><span>/</span><span>交流互动</span></div>
+      </div>
+    </section>
+
+    <div class="container forum-layout">
+      <!-- 主内容 -->
+      <section class="forum-main">
+        <!-- 留言表单 -->
+        <article class="forum-compose">
+          <h2>留下你的心得</h2>
+          <p class="compose-tip">聊聊你剪过的第一张剪纸，或者说说对某件作品的看法。</p>
+          <form id="messageForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="nickname">昵称 <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="nickname" class="form-control" maxlength="12" required
+                       aria-required="true" aria-describedby="nicknameError"
+                       placeholder="1–12 个字，如：剪纸爱好者">
+                <div class="form-error" id="nicknameError" role="alert"></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="content">留言内容 <span class="req" aria-hidden="true">*</span></label>
+                <textarea id="content" class="form-control" maxlength="300" required
+                          aria-required="true" aria-describedby="contentError"
+                          placeholder="2–300 个字，分享你的作品与心得"></textarea>
+                <div class="char-count"><span id="contentCount">0</span> / 300</div>
+                <div class="form-error" id="contentError" role="alert"></div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">提交留言</button>
+              </div>
+            </div>
+          </form>
+        </article>
+
+        <!-- 留言列表 -->
+        <section class="forum-list">
+          <h2 class="forum-list-title">留言列表 <span class="count-badge" id="messageCount">0</span></h2>
+          <div id="messageList" class="message-list" aria-live="polite" aria-label="留言列表"></div>
+          <div class="empty hidden" id="messageEmpty">
+            <span class="icon">💬</span>
+            还没有留言，快来抢沙发～
+          </div>
+        </section>
+      </section>
+
+      <!-- 侧栏 -->
+      <aside class="forum-side">
+        <div class="side-card">
+          <h3>交流守则</h3>
+          <ul class="rule-list">
+            <li>友善交流，尊重每一位创作者；</li>
+            <li>分享真实心得，鼓励原创作品；</li>
+            <li>不发布抄袭或违法违规或广告信息。</li>
+          </ul>
+        </div>
+        <div class="side-card">
+          <h3>温馨提示</h3>
+          <p>留言数据保存在浏览器本地（localStorage），刷新页面后仍会保留。</p>
+          <a class="side-link" href="works.html">去看看作品 →</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- 统一页脚 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <h3>剪纸艺坊</h3>
+        <p>聚焦扬州剪纸的非遗文化传播与交流，让传统艺术在指尖代代传承。</p>
+      </div>
+      <div class="footer-col">
+        <h4>快速导航</h4>
+        <a href="index.html">首页</a>
+        <a href="culture.html">剪纸文化</a>
+        <a href="works.html">作品展示</a>
+        <a href="forum.html">交流互动</a>
+        <a href="publish.html">发布作品</a>
+      </div>
+      <div class="footer-col">
+        <h4>文化专栏</h4>
+        <a href="culture.html#definition">什么是扬州剪纸</a>
+        <a href="culture.html#history">历史脉络</a>
+        <a href="culture.html#process">工艺流程</a>
+        <a href="culture.html#schools">南北流派</a>
+        <a href="culture.html#artists">剪纸艺人</a>
+      </div>
+    </div>
+    <div class="footer-copy">© 2026 剪纸艺坊 · 扬州剪纸非遗文化平台 | Web期末大作业演示站点</div>
+  </footer>
+
+  <button class="back-top" id="backTop" aria-label="返回顶部">↑</button>
+
+  <script src="js/main.js"></script>
+  <script src="js/forum.js"></script>
+</body>
+</html>

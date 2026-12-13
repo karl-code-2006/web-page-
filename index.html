@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- 素材来源：剪纸图片与艺人肖像取自开源项目「剪韵 JianYun」(MIT License)，仅用于课程学习演示 -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="剪纸艺坊是一个聚焦扬州剪纸非遗文化的传播交流平台，提供扬州剪纸的文化科普、作品鉴赏、交流论坛与作品发布功能。">
+  <meta name="theme-color" content="#5E0D11">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <title>首页 - 剪纸艺坊｜扬州剪纸非遗文化平台</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+  <!-- 统一头部（sticky 定位） -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="images/logo.svg" alt="剪纸艺坊 logo">
+        <span class="brand-text">
+          <span class="brand-name">剪纸艺坊</span>
+          <span class="brand-sub">Yangzhou paper-cutting</span>
+        </span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false" aria-controls="mainNav">☰</button>
+      <nav class="main-nav" id="mainNav" aria-label="主导航">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link" href="culture.html">剪纸文化</a>
+        <a class="nav-link" href="works.html">作品展示</a>
+        <a class="nav-link" href="forum.html">交流互动</a>
+        <a class="nav-link" href="publish.html">发布作品</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="visually-hidden">剪纸艺坊 —— 扬州剪纸非遗文化传播交流平台</h1>
+
+    <!-- 首屏轮播图：三张真实素材（实景 / 吉庆纹样 / 团花纹样） -->
+    <section class="hero" aria-label="首屏推荐">
+      <div class="carousel" id="carousel" role="region" aria-roledescription="轮播图" aria-label="首页轮播图，共 3 张">
+        <div class="carousel-track" id="carouselTrack">
+
+          <div class="slide">
+            <img class="slide-bg" src="images/hero/hero-01.jpg" alt="红纸剪成的生肖鼠剪纸摆在木盘上，旁边是剪刀与流苏挂饰" fetchpriority="high">
+            <div class="slide-content">
+              <span class="slide-tag">扬州剪纸</span>
+              <h2>一剪一世界<br>一纸一乾坤</h2>
+              <p>扬州剪纸以“剪”为主、以“秀”见长：线条清秀流畅，构图精巧雅致，素有“剪中有画”之称。</p>
+              <a class="slide-more" href="culture.html">走进扬州剪纸 <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+
+          <div class="slide">
+            <img class="slide-bg" src="images/hero/hero-02.jpg" alt="红色福字剪纸，双鱼拱卫，寓意年年有余" loading="lazy">
+            <div class="slide-content">
+              <span class="slide-tag">吉庆纹样</span>
+              <h2>福满人间<br>鱼跃双辉</h2>
+              <p>福字居中、双鱼拱卫，是扬州人家过年时贴在中堂的经典构图，也是一年到头的朴素祈愿。</p>
+              <a class="slide-more" href="works.html">欣赏作品 <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+
+          <div class="slide">
+            <img class="slide-bg" src="images/hero/hero-03.jpg" alt="圆形团花剪纸，六瓣花朵层层展开" loading="lazy">
+            <div class="slide-content">
+              <span class="slide-tag">团花纹样</span>
+              <h2>方寸之间<br>剪出万象</h2>
+              <p>以圆心为轴，花瓣层层展开。一团花里藏着老一辈对秩序与圆满的理解。</p>
+              <a class="slide-more" href="works.html">查看全部作品 <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+
+        </div>
+
+        <button class="carousel-arrow prev" id="carouselPrev" aria-label="上一张">‹</button>
+        <button class="carousel-arrow next" id="carouselNext" aria-label="下一张">›</button>
+        <div class="carousel-dots" id="carouselDots"></div>
+      </div>
+    </section>
+
+    <!-- 平台简介（浮动布局：左文右图） -->
+    <section class="intro">
+      <div class="container intro-inner">
+        <div class="intro-text">
+          <span class="intro-eyebrow">About yangzhou paper-cutting</span>
+          <h2>一把剪刀<br>剪出扬州的清秀</h2>
+          <p>扬州剪纸是南方剪纸的代表，以“剪”为主、以“刻”为辅，讲究线条清秀流畅、构图精巧雅致。
+            2006 年，扬州剪纸列入第一批国家级非物质文化遗产名录。</p>
+          <p>剪纸艺坊把「文化科普 — 作品鉴赏 — 交流互动 — 作品发布」串成一条完整的使用路径：
+            先读懂它，再欣赏它，然后聊聊它，最后动手剪出属于自己的那一张。</p>
+
+          <div class="intro-actions">
+            <a class="btn btn-primary" href="culture.html">了解剪纸文化</a>
+            <a class="btn btn-outline" href="works.html">欣赏作品</a>
+          </div>
+        </div>
+
+        <!-- 右侧「展签」卡：立轴式装裱，填满右栏高度 -->
+        <figure class="intro-art">
+          <span class="intro-seal" aria-hidden="true"><b>剪</b><b>纸</b><b>艺</b><b>坊</b></span>
+          <div class="intro-art-frame">
+            <img src="images/works/w12.webp" alt="团花剪纸：圆形花鸟，喜鹊与梅花">
+          </div>
+          <figcaption class="intro-art-label">
+            <span class="label-title">团花 · 喜上眉梢</span>
+            <span class="label-meta">扬州剪纸 · 民间藏 · 2021</span>
+          </figcaption>
+          <ul class="intro-art-facts">
+            <li><b>9</b><span>在线作品</span></li>
+            <li><b>5</b><span>题材门类</span></li>
+            <li><b>2006</b><span>国家级非遗</span></li>
+          </ul>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 精选作品预览（4 张静态作品卡片） -->
+    <section class="featured">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Selected works</span>
+          <h2 class="section-title">精选作品预览</h2>
+          <p class="section-sub">从吉祥寓意到人物故事，先看四件最有代表性的扬州剪纸</p>
+        </div>
+
+        <div class="featured-grid">
+
+          <article class="work-card reveal">
+            <div class="work-card-cover"><img src="images/works/w04.webp" alt="双喜临门剪纸：双鸟拱卫囍字" loading="lazy"></div>
+            <div class="work-card-body">
+              <div class="work-tags">
+                <span class="work-tag">喜花</span>
+                <span class="work-tag theme">吉祥寓意</span>
+              </div>
+              <h3>双喜临门</h3>
+              <p class="work-author">作者：扬州剪纸 · 民间藏 · 2019年</p>
+              <p class="work-desc">双鸟对语，拱卫中庭的“囍”字，花叶绕梁。婚嫁时贴在喜房窗上，是扬州人家最隆重的祝福。</p>
+              <div class="work-foot"><a class="work-more" href="works.html">查看详情 <span aria-hidden="true">→</span></a></div>
+            </div>
+          </article>
+
+          <article class="work-card reveal" data-delay="1">
+            <div class="work-card-cover"><img src="images/works/w11.webp" alt="连年有余剪纸：鲤鱼与莲花同框" loading="lazy"></div>
+            <div class="work-card-body">
+              <div class="work-tags">
+                <span class="work-tag">窗花</span>
+                <span class="work-tag theme">吉祥寓意</span>
+              </div>
+              <h3>连年有余</h3>
+              <p class="work-author">作者：扬州剪纸 · 民间藏 · 2020年</p>
+              <p class="work-desc">莲花与鲤鱼同框，取“莲”谐“连”、“鱼”谐“余”之意，寄托丰衣足食、年年宽裕的心愿。</p>
+              <div class="work-foot"><a class="work-more" href="works.html">查看详情 <span aria-hidden="true">→</span></a></div>
+            </div>
+          </article>
+
+          <article class="work-card reveal" data-delay="2">
+            <div class="work-card-cover"><img src="images/works/w15.webp" alt="红纸剪成的生肖兔团花" loading="lazy"></div>
+            <div class="work-card-body">
+              <div class="work-tags">
+                <span class="work-tag">团花</span>
+                <span class="work-tag theme">生肖动物</span>
+              </div>
+              <h3>玉兔呈祥</h3>
+              <p class="work-author">作者：扬州剪纸 · 民间藏 · 2023年</p>
+              <p class="work-desc">以兔年为主题，兔身盘于花心，四周围以缠枝花，红纸剪成，喜气又不失秀气。</p>
+              <div class="work-foot"><a class="work-more" href="works.html">查看详情 <span aria-hidden="true">→</span></a></div>
+            </div>
+          </article>
+
+          <article class="work-card reveal" data-delay="3">
+            <div class="work-card-cover"><img src="images/works/w09.webp" alt="关公剪纸：披甲持刀的立像" loading="lazy"></div>
+            <div class="work-card-body">
+              <div class="work-tags">
+                <span class="work-tag">窗花</span>
+                <span class="work-tag theme">人物故事</span>
+              </div>
+              <h3>关公</h3>
+              <p class="work-author">作者：扬州剪纸 · 民间藏 · 2016年</p>
+              <p class="work-desc">披甲按刀、脚踏祥云的关公形象，线条刚劲，多见于岁时祭祀与商铺供奉。</p>
+              <div class="work-foot"><a class="work-more" href="works.html">查看详情 <span aria-hidden="true">→</span></a></div>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="text-center mt-3">
+          <a class="btn btn-gold" href="works.html">查看全部作品</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 平台特色 -->
+    <section class="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">What you can do</span>
+          <h2 class="section-title">平台特色</h2>
+          <p class="section-sub">覆盖「文化科普 — 作品鉴赏 — 交流论坛 — 作品发布」的完整使用路径</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card reveal">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z"/>
+                <path d="M8 7.5h7M8 11h5"/>
+              </svg>
+            </span>
+            <h3>文化科普</h3>
+            <p>从扬州剪纸的定义、历史脉络到工艺流程与南北流派，系统地读懂这门以“秀”见长的民间技艺。</p>
+          </div>
+
+          <div class="feature-card reveal" data-delay="1">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </span>
+            <h3>作品鉴赏</h3>
+            <p>按题材与风格自由筛选，点开即可看大图与图说，细看每一处镂空与刀口。</p>
+          </div>
+
+          <div class="feature-card reveal" data-delay="2">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a7.5 7.5 0 0 1-7.5 7.5H8l-4 2.5V16a7.5 7.5 0 0 1 7.5-7.5h2A7.5 7.5 0 0 1 21 11.5Z"/>
+                <path d="M8 11h8M8 14.5h5"/>
+              </svg>
+            </span>
+            <h3>交流发布</h3>
+            <p>留言分享心得，一键发布自己的作品，好作品能被更多人看见。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 底部引导 -->
+    <section class="cta-band">
+      <h2>拿起剪刀，剪出你的第一张</h2>
+      <p>不需要绘画基础，从一折、一剪、一展开始</p>
+      <a class="btn btn-gold" href="publish.html">发布我的作品</a>
+    </section>
+  </main>
+
+  <!-- 统一页脚 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <h3>剪纸艺坊</h3>
+        <p>聚焦扬州剪纸的非遗文化传播与交流，让传统艺术在指尖代代传承。</p>
+      </div>
+      <div class="footer-col">
+        <h4>快速导航</h4>
+        <a href="index.html">首页</a>
+        <a href="culture.html">剪纸文化</a>
+        <a href="works.html">作品展示</a>
+        <a href="forum.html">交流互动</a>
+        <a href="publish.html">发布作品</a>
+      </div>
+      <div class="footer-col">
+        <h4>文化专栏</h4>
+        <a href="culture.html#definition">什么是扬州剪纸</a>
+        <a href="culture.html#history">历史脉络</a>
+        <a href="culture.html#process">工艺流程</a>
+        <a href="culture.html#schools">南北流派</a>
+        <a href="culture.html#artists">剪纸艺人</a>
+      </div>
+    </div>
+    <div class="footer-copy">© 2026 剪纸艺坊 · 扬州剪纸非遗文化平台 | Web期末大作业演示站点</div>
+  </footer>
+
+  <button class="back-top" id="backTop" aria-label="返回顶部">↑</button>
+
+  <script src="js/main.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+/* ============================================================
+   剪纸艺坊 · 发布作品页专属样式
+   布局：FlexBox（表单 + 实时预览侧栏）、Grid（表单双列 / 封面多列）
+   ============================================================ */
+
+.publish-layout {
+  display: flex;
+  gap: 32px;
+  padding-top: 52px;
+  padding-bottom: 20px;
+  align-items: flex-start;
+}
+.publish-main { flex: 1; min-width: 0; }
+
+/* ---------- 表单卡片 ---------- */
+.form-card {
+  padding: 32px 34px 34px;
+  margin-bottom: 24px;
+}
+
+.form-card-head { margin-bottom: 24px; }
+.form-card-head h2 {
+  font-size: 1.4rem;
+  color: var(--red-dark);
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+/* 标题左侧的朱红竖条 */
+.form-card-head h2::before {
+  content: "";
+  width: 4px;
+  height: 20px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--red), var(--gold-dark));
+}
+.form-card-head p {
+  font-size: .84rem;
+  color: var(--muted);
+  padding-left: 16px;
+}
+.form-card-head .req { color: var(--red); }
+
+.form-grid-2 { grid-template-columns: 1fr 1fr; }
+.form-group-full { grid-column: 1 / -1; }
+
+/* ---------- 封面选择区 ---------- */
+.cover-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cover-option {
+  position: relative;
+  padding: 8px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  background: radial-gradient(circle at 50% 42%, #fff, var(--paper-2));
+  cursor: pointer;
+  transition: border-color .22s, transform .22s, box-shadow .22s;
+  overflow: hidden;
+}
+.cover-option img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  display: block;
+  transition: transform .3s;
+}
+.cover-option:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-sm);
+  border-color: rgba(200, 164, 92, .6);
+}
+.cover-option:hover img { transform: scale(1.05); }
+
+.cover-option.selected {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(178, 31, 38, .14);
+}
+/* 选中角标（绝对定位） */
+.cover-option.selected::after {
+  content: "✓";
+  position: absolute;
+  right: 6px; top: 6px;
+  width: 22px; height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font-size: .74rem;
+  box-shadow: 0 3px 8px -3px rgba(94, 13, 17, .9);
+}
+
+/* ---------- 本地上传 ---------- */
+.cover-upload {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 20px;
+  border-top: 1px dashed var(--line);
+}
+.upload-hint { font-size: .78rem; color: var(--muted); }
+
+.cover-preview {
+  position: relative;
+  width: 96px; height: 96px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 2px solid var(--line);
+  background: var(--white);
+  margin-left: auto;
+}
+.cover-preview img { width: 100%; height: 100%; object-fit: cover; }
+
+.cover-remove {
+  position: absolute;
+  right: 4px; top: 4px;
+  width: 24px; height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(30, 6, 8, .6);
+  color: #fff;
+  font-size: .72rem;
+  transition: background .2s;
+}
+.cover-remove:hover { background: var(--red); }
+
+/* ---------- 操作区与提示 ---------- */
+.publish-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+#publishSuccess { margin-top: 22px; }
+#publishSuccess a { color: #1F6B33; text-decoration: underline; font-weight: 600; }
+#publishError { margin-top: 22px; }
+
+/* ---------- 右侧：实时预览 ---------- */
+.publish-side {
+  width: 320px;
+  flex-shrink: 0;
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+}
+.publish-side .side-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+}
+.publish-side h3 {
+  font-size: 1.04rem;
+  color: var(--red-dark);
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+.publish-side h3::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -1px;
+  width: 40px; height: 2px;
+  background: var(--gold-dark);
+}
+
+/* 预览卡：与作品卡片同一套视觉语言 */
+.preview-cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  padding: 18px;
+  background: radial-gradient(circle at 50% 42%, #fff 0%, #FDF7EC 46%, var(--paper-2) 100%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.preview-cover img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 16px rgba(62, 10, 13, .14));
+}
+.preview-title {
+  margin-top: 14px;
+  font-size: 1.16rem;
+  color: var(--ink);
+  letter-spacing: 1px;
+  word-break: break-all;
+}
+.preview-meta {
+  margin-top: 4px;
+  font-size: .78rem;
+  color: var(--gold-dark);
+  letter-spacing: .08em;
+}
+.preview-desc {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+  font-size: .84rem;
+  line-height: 1.85;
+  color: var(--ink-soft);
+  max-height: 6.5em;
+  overflow: hidden;
+}
+
+/* 发布须知 */
+.notice-list li {
+  position: relative;
+  padding: 7px 0 7px 16px;
+  font-size: .84rem;
+  line-height: 1.8;
+  color: var(--ink-soft);
+  border-bottom: 1px dashed var(--line);
+}
+.notice-list li:last-child { border-bottom: none; }
+.notice-list li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 15px;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: rgba(178, 31, 38, .35);
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 1199px) {
+  .publish-side { width: 290px; }
+  .cover-grid { gap: 12px; }
+}
+
+@media (max-width: 991px) {
+  /* 平板与手机：先表单、后预览，预览与须知并排收在下方 */
+  .publish-layout { flex-direction: column; gap: 24px; padding-top: 32px; }
+  .publish-side { width: 100%; position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .publish-side .side-card { margin-bottom: 0; }
+}
+
+@media (max-width: 767px) {
+  .form-card { padding: 22px 18px 26px; }
+  .form-grid-2 { grid-template-columns: 1fr; }
+  .cover-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .cover-upload { flex-direction: column; align-items: flex-start; }
+  .cover-preview { margin-left: 0; }
+  .publish-actions .btn { flex: 1; }
+  .publish-side { grid-template-columns: 1fr; }
+}

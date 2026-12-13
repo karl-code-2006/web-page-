@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="在剪纸艺坊发布你的扬州剪纸作品：填写作品信息、选择预设剪纸封面或上传本地图片，右侧实时预览，提交后即可在作品展示页浏览。">
+  <meta name="theme-color" content="#5E0D11">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <title>发布作品 - 剪纸艺坊｜扬州剪纸非遗文化平台</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/publish.css">
+</head>
+<body>
+
+  <!-- 统一头部（sticky 定位） -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="images/logo.svg" alt="剪纸艺坊 logo">
+        <span class="brand-text">
+          <span class="brand-name">剪纸艺坊</span>
+          <span class="brand-sub">Yangzhou paper-cutting</span>
+        </span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false" aria-controls="mainNav">☰</button>
+      <nav class="main-nav" id="mainNav" aria-label="主导航">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link" href="culture.html">剪纸文化</a>
+        <a class="nav-link" href="works.html">作品展示</a>
+        <a class="nav-link" href="forum.html">交流互动</a>
+        <a class="nav-link" href="publish.html">发布作品</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 页面顶部横幅 -->
+    <section class="page-hero">
+      <img class="hero-mark" src="images/works/w15.webp" alt="" aria-hidden="true">
+      <img class="hero-mark left" src="images/works/w01.webp" alt="" aria-hidden="true">
+      <div class="hero-inner">
+        <h1>发布作品</h1>
+        <p class="hero-en">Share your paper-cut</p>
+        <div class="crumbs"><a href="index.html">首页</a><span>/</span><span>发布作品</span></div>
+      </div>
+    </section>
+
+    <div class="container publish-layout">
+      <!-- 左：表单 -->
+      <div class="publish-main">
+        <form id="publishForm" novalidate>
+          <!-- 作品信息 -->
+          <section class="card form-card">
+            <div class="form-card-head">
+              <h2>作品信息</h2>
+              <p>带 <span class="req">*</span> 的为必填项，其余可留空。</p>
+            </div>
+
+            <div class="form-grid form-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="workTitle">作品名称 <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="workTitle" class="form-control" maxlength="20" required
+                       aria-required="true" aria-describedby="titleError" placeholder="2–20 个字">
+                <div class="form-error" id="titleError" role="alert"></div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="workAuthor">作者 / 传承人 <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="workAuthor" class="form-control" maxlength="12" required
+                       aria-required="true" aria-describedby="authorError" placeholder="1–12 个字">
+                <div class="form-error" id="authorError" role="alert"></div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="workTheme">题材 <span class="req" aria-hidden="true">*</span></label>
+                <select id="workTheme" class="form-control" required aria-required="true" aria-describedby="themeError"></select>
+                <div class="form-error" id="themeError" role="alert"></div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="workStyle">风格 <span class="req" aria-hidden="true">*</span></label>
+                <select id="workStyle" class="form-control" required aria-required="true" aria-describedby="styleError"></select>
+                <div class="form-error" id="styleError" role="alert"></div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="workContact">联系方式 <span class="opt">（选填）</span></label>
+                <input type="text" id="workContact" class="form-control" maxlength="50"
+                       aria-describedby="contactError" placeholder="≤ 50 字，如电话 / 邮箱">
+                <div class="form-error" id="contactError" role="alert"></div>
+              </div>
+
+              <div class="form-group form-group-full">
+                <label class="form-label" for="workDesc">作品简介 <span class="req" aria-hidden="true">*</span></label>
+                <textarea id="workDesc" class="form-control" maxlength="200" required
+                          aria-required="true" aria-describedby="descError"
+                          placeholder="10–200 个字，介绍作品的题材、寓意与创作思路"></textarea>
+                <div class="char-count"><span id="descCount">0</span> / 200</div>
+                <div class="form-error" id="descError" role="alert"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 封面选择 -->
+          <section class="card form-card">
+            <div class="form-card-head">
+              <h2>选择封面</h2>
+              <p>从预设剪纸中挑一张，或上传自己的作品照片（会自动压缩后保存）。</p>
+            </div>
+
+            <div class="cover-grid" id="coverPresets"></div>
+
+            <div class="cover-upload">
+              <label class="btn btn-outline btn-sm" for="coverFile">上传本地图片</label>
+              <input type="file" id="coverFile" accept="image/*" class="hidden">
+              <span class="upload-hint">支持 jpg / png / webp，建议不超过 10MB</span>
+              <div class="cover-preview hidden" id="coverPreviewBox">
+                <img id="coverPreviewImg" src="images/works/w01.webp" alt="封面预览">
+                <button type="button" class="cover-remove" id="coverRemove" aria-label="移除上传图片">✕</button>
+              </div>
+            </div>
+          </section>
+
+          <div class="publish-actions">
+            <button type="submit" class="btn btn-gold btn-lg">发布作品</button>
+            <button type="reset" id="publishReset" class="btn btn-outline">清空重填</button>
+          </div>
+
+          <div class="alert alert-success hidden" id="publishSuccess" role="status">
+            ✅ 作品发布成功！已保存到本地，可前往 <a href="works.html">作品展示</a> 查看。
+          </div>
+          <div class="alert alert-error hidden" id="publishError" role="alert"></div>
+        </form>
+      </div>
+
+      <!-- 右：实时预览 + 发布须知 -->
+      <aside class="publish-side">
+        <div class="side-card preview-card">
+          <h3>发布预览</h3>
+          <div class="preview-cover">
+            <img id="previewCover" src="images/works/w01.webp" alt="">
+          </div>
+          <h4 class="preview-title" id="previewTitle">未命名作品</h4>
+          <p class="preview-meta" id="previewMeta">题材 / 风格</p>
+          <p class="preview-desc" id="previewDesc">填写左侧表单，这里会实时显示作品在展厅里的样子。</p>
+        </div>
+
+        <div class="side-card">
+          <h3>发布须知</h3>
+          <ul class="notice-list">
+            <li>封面建议用 1:1 方图，剪纸主体居中、背景干净。</li>
+            <li>简介写清题材、寓意与创作过程，更容易被读懂。</li>
+            <li>作品保存在本机浏览器（localStorage），换设备不同步。</li>
+            <li>发布后可在「作品展示」页删除自己的作品。</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- 统一页脚 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <h3>剪纸艺坊</h3>
+        <p>聚焦扬州剪纸的非遗文化传播与交流，让传统艺术在指尖代代传承。</p>
+      </div>
+      <div class="footer-col">
+        <h4>快速导航</h4>
+        <a href="index.html">首页</a>
+        <a href="culture.html">剪纸文化</a>
+        <a href="works.html">作品展示</a>
+        <a href="forum.html">交流互动</a>
+        <a href="publish.html">发布作品</a>
+      </div>
+      <div class="footer-col">
+        <h4>文化专栏</h4>
+        <a href="culture.html#definition">什么是扬州剪纸</a>
+        <a href="culture.html#history">历史脉络</a>
+        <a href="culture.html#process">工艺流程</a>
+        <a href="culture.html#schools">南北流派</a>
+        <a href="culture.html#artists">剪纸艺人</a>
+      </div>
+    </div>
+    <div class="footer-copy">© 2026 剪纸艺坊 · 扬州剪纸非遗文化平台 | Web期末大作业演示站点</div>
+  </footer>
+
+  <button class="back-top" id="backTop" aria-label="返回顶部">↑</button>
+
+  <script src="js/main.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/publish.js"></script>
+</body>
+</html>
